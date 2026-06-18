@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Future of Web Design - Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      background-color: #0b0f19;
+    }
+    .playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    .space-mono {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-panel {
+      background: rgba(11, 15, 25, 0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .animate-float-slow {
+      animation: float 8s ease-in-out infinite;
+    }
+    .animate-float-medium {
+      animation: float 5s ease-in-out infinite;
+    }
+    .animate-float-fast {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+    .wave-bg {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .lego-brick {
+      box-shadow: 
+        -4px 4px 0px rgba(0,0,0,0.15),
+        inset 2px -2px 0px rgba(0,0,0,0.2),
+        inset -2px 2px 0px rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body class="text-slate-100 h-full w-full select-none flex flex-col">
+
+  <nav class="glass-nav fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 flex items-center justify-center animate-spin-slow">
+        <div class="w-4 h-4 rounded-lg bg-slate-950"></div>
+      </div>
+      <span class="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">VISIONARY</span>
+    </div>
+    
+    <div class="hidden md:flex items-center space-x-1 glass-panel px-1.5 py-1 rounded-full">
+      <button onclick="switchTemplate('green-eats')" class="nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-emerald-500 text-white shadow-lg shadow-emerald-500/20" id="btn-green-eats">Green Eats</button>
+      <button onclick="switchTemplate('lego-city')" class="nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 text-slate-400 hover:text-slate-200" id="btn-lego-city">Lego City</button>
+      <button onclick="switchTemplate('luxury-resorts')" class="nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 text-slate-400 hover:text-slate-200" id="btn-luxury-resorts">NV Resorts</button>
+      <button onclick="switchTemplate('mystic-wilds')" class="nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 text-slate-400 hover:text-slate-200" id="btn-mystic-wilds">Mystic Wilds</button>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <button onclick="toggleSound()" class="w-10 h-10 rounded-full flex items-center justify-center border border-white/10 hover:bg-white/5 active:scale-95 transition-all" id="sound-toggle-btn">
+        <svg id="sound-icon-on" class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <svg id="sound-icon-off" class="w-4 h-4 text-slate-500 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zm11.95 1.05l-4.24-4.24m0 0L9.05 7.56m4.24 4.24l4.24-4.24m-4.24 4.24l-4.24 4.24" />
+        </svg>
+      </button>
+      <a href="https://github.com" target="_blank" class="hidden sm:inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 active:scale-95 transition-all">
+        <span>Source Code</span>
+        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <div class="flex-1 relative w-full h-full overflow-hidden">
+    <div id="green-eats" class="template-stage absolute inset-0 w-full h-full bg-[#E3E8DB] text-[#2c3e2b] flex flex-col md:flex-row items-center justify-between p-8 md:p-16 pt-24 md:pt-24 transition-all duration-1000 z-10">
+      <div class="w-full md:w-1/2 flex flex-col justify-center space-y-6 z-20">
+        <div class="flex items-center space-x-2 bg-[#d4dcc8] w-fit px-3 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>
+          <span>Organic Food Concept</span>
+        </div>
+        <h1 class="text-6xl md:text-8xl font-black tracking-tight uppercase leading-none space-mono">GREEN<br><span class="text-emerald-700">EATS</span></h1>
+        <p class="text-lg text-emerald-900/80 max-w-md font-medium leading-relaxed">
+          Interactive organic experience powered by custom fluid dynamics and spatial object-tracking interfaces. Touch to feed your digital ecosystem.
+        </p>
+        <div class="flex items-center space-x-4">
+          <button onclick="spawnOrganicItem()" class="px-6 py-3 bg-emerald-800 hover:bg-emerald-950 text-white rounded-2xl font-bold tracking-tight transition-all duration-300 transform active:scale-95 shadow-xl shadow-emerald-900/10 hover:shadow-emerald-900/20">
+            Feed Engine +
+          </button>
+          <button onclick="clearOrganicItems()" class="px-5 py-3 border border-emerald-800/20 hover:border-emerald-800 text-emerald-800 rounded-2xl font-semibold transition-all">
+            Reset Garden
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/2 h-full relative flex items-center justify-center z-10" id="green-canvas-container">
+        <canvas id="green-canvas" class="absolute inset-0 w-full h-full pointer-events-auto cursor-grab active:cursor-grabbing"></canvas>
+      </div>
+
+      <div class="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-bold text-emerald-900/60 pointer-events-none gap-2">
+        <div>UI DIRECTION: 01 / ECO-FLUID DESIGN</div>
+        <div>INTERACTION: MOVE MOUSE TO DEFLECT SEEDS & LEAVES &bull; CLICK SPAWNS APPLES AND AVOCADOS</div>
+      </div>
+    </div>
+
+    <div id="lego-city" class="template-stage absolute inset-0 w-full h-full bg-[#ECEFF1] text-slate-900 flex flex-col p-8 md:p-16 pt-24 transition-all duration-1000 translate-y-full opacity-0 z-0">
+      <div class="w-full flex flex-col md:flex-row md:items-end justify-between mb-4 z-10">
+        <div>
+          <div class="flex items-center space-x-2 bg-rose-100 text-rose-600 w-fit px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+            <span>Module 02 / Creative Block Building</span>
+          </div>
+          <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight space-mono uppercase">LEGO <span class="text-rose-500">CITY</span></h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-4 md:mt-0">
+          <div class="flex items-center bg-white border border-slate-200 rounded-2xl p-1.5 space-x-1">
+            <button onclick="setLegoColor('#f43f5e')" class="w-8 h-8 rounded-xl bg-rose-500 border-2 border-white shadow-sm active:scale-90 transition-all lego-color-btn ring-4 ring-rose-500/20" data-color="#f43f5e"></button>
+            <button onclick="setLegoColor('#3b82f6')" class="w-8 h-8 rounded-xl bg-blue-500 border-2 border-white shadow-sm active:scale-90 transition-all lego-color-btn" data-color="#3b82f6"></button>
+            <button onclick="setLegoColor('#eab308')" class="w-8 h-8 rounded-xl bg-yellow-500 border-2 border-white shadow-sm active:scale-90 transition-all lego-color-btn" data-color="#eab308"></button>
+            <button onclick="setLegoColor('#10b981')" class="w-8 h-8 rounded-xl bg-emerald-500 border-2 border-white shadow-sm active:scale-90 transition-all lego-color-btn" data-color="#10b981"></button>
+            <button onclick="setLegoColor('#8b5cf6')" class="w-8 h-8 rounded-xl bg-violet-500 border-2 border-white shadow-sm active:scale-90 transition-all lego-color-btn" data-color="#8b5cf6"></button>
+          </div>
+          <button onclick="clearLegoGrid()" class="px-5 py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-2xl text-xs font-extrabold shadow-sm active:scale-95 transition-all">
+            Clear Grid
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 w-full relative flex items-center justify-center bg-slate-100 rounded-3xl border border-slate-200/80 overflow-hidden shadow-inner" id="lego-canvas-container">
+        <canvas id="lego-canvas" class="w-full h-full cursor-pointer"></canvas>
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm text-xs font-bold text-slate-600 pointer-events-none flex items-center space-x-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span>Click anywhere inside the sandbox to build Lego blocks!</span>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-bold text-slate-500 gap-2">
+        <div>UI DIRECTION: 02 / PIXEL-PERFECT CONSTRUCTIONS</div>
+        <div>INTERACTION: CLICK TO DROP AND STACK BLOCKS &bull; TAP COLORS TO SWAP COLORWAYS</div>
+      </div>
+    </div>
+
+    <div id="luxury-resorts" class="template-stage absolute inset-0 w-full h-full bg-[#080d16] text-white flex flex-col p-8 md:p-16 pt-24 transition-all duration-1000 translate-y-full opacity-0 z-0">
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <canvas id="resort-wave-canvas" class="absolute inset-0 w-full h-full opacity-60"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#080d16] via-transparent to-[#080d16]/80"></div>
+      </div>
+
+      <div class="relative z-10 flex-1 flex flex-col justify-between h-full">
+        <div class="flex items-center justify-between w-full">
+          <div class="text-xs font-extrabold tracking-[0.3em] uppercase text-sky-400">LUXURY ESCAPE &bull; NV RESORTS</div>
+          <div class="hidden sm:flex items-center space-x-8 text-xs font-bold tracking-widest text-slate-400">
+            <span class="hover:text-white transition-colors cursor-pointer">VILLAS</span>
+            <span class="hover:text-white transition-colors cursor-pointer">WELLNESS</span>
+            <span class="hover:text-white transition-colors cursor-pointer">EXPERIENCES</span>
+            <span class="hover:text-white transition-colors cursor-pointer font-extrabold text-sky-400">RESERVE</span>
+          </div>
+        </div>
+
+        <div class="my-auto max-w-3xl space-y-6">
+          <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-sky-300">UNVEILING SERENITY</h2>
+          <h1 class="text-6xl md:text-9xl font-light leading-none tracking-tight playfair italic">
+            Where luxury <br>meets the <span class="font-bold not-italic text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-100 to-white">Horizon.</span>
+          </h1>
+          <p class="text-lg md:text-xl text-slate-300 max-w-xl font-light leading-relaxed">
+            Unwind in infinity-edge pools that seamlessly blend with majestic natural sanctuaries. Designed for complete sensory tranquility.
+          </p>
+          <div class="pt-4 flex items-center space-x-4">
+            <button onclick="triggerWavePulse()" class="px-8 py-4 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-full font-bold tracking-widest text-xs uppercase shadow-xl shadow-sky-500/20 active:scale-95 transition-all">
+              TOSS PEBBLE
+            </button>
+            <button class="px-8 py-4 border border-white/20 hover:border-white text-white rounded-full font-bold tracking-widest text-xs uppercase hover:bg-white/5 transition-all">
+              EXPLORE SUITES
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-bold text-slate-400 gap-2">
+          <div>UI DIRECTION: 03 / INTERACTIVE FLUID MEMBRANES</div>
+          <div>INTERACTION: CLICK/TOUCH AND DRAG THE WATER SURFACE TO EMIT RIPPLES & GENTLE AUDIO WAVES</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mystic-wilds" class="template-stage absolute inset-0 w-full h-full bg-[#051109] text-emerald-100 flex flex-col p-8 md:p-16 pt-24 transition-all duration-1000 translate-y-full opacity-0 z-0">
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <canvas id="forest-particle-canvas" class="absolute inset-0 w-full h-full opacity-80"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#051109]/90 via-transparent to-[#051109]"></div>
+      </div>
+
+      <div class="relative z-10 flex-1 flex flex-col justify-between h-full">
+        <div class="flex items-center justify-between w-full">
+          <div class="text-xs font-black tracking-[0.2em] uppercase text-emerald-400 flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>ECOSYSTEM DYNAMICS &bull; MYSTIC WILD</span>
+          </div>
+          <div class="text-xs font-mono text-emerald-300/60">LAT: 45.1092 &bull; LONG: -122.6801</div>
+        </div>
+
+        <div class="my-auto max-w-2xl space-y-6">
+          <div class="inline-flex items-center space-x-2 border border-emerald-500/30 bg-emerald-950/40 backdrop-blur-md px-4 py-2 rounded-2xl text-xs font-bold text-emerald-400">
+            <span>Interactive Wilderness Interface</span>
+          </div>
+          <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight space-mono uppercase leading-none">
+            DEEP <span class="text-emerald-400">FOREST</span><br>EXPLORER
+          </h1>
+          <p class="text-emerald-200/70 text-lg md:text-xl font-light leading-relaxed max-w-lg">
+            Immerse yourself inside the whispering heart of old-growth sanctuaries. Powered by responsive magnetic fields and biological node tracking.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="sparkForestParticles()" class="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-2xl tracking-wide shadow-xl shadow-emerald-500/20 active:scale-95 transition-all">
+              EMIT SPORES
+            </button>
+            <button onclick="toggleForestWind()" id="wind-toggle" class="px-6 py-3.5 border border-emerald-500/30 hover:border-emerald-500/60 text-emerald-300 rounded-2xl font-extrabold hover:bg-emerald-950/40 transition-all">
+              ACTIVATE WIND
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-bold text-emerald-400/60 gap-2">
+          <div>UI DIRECTION: 04 / CONSTELLATIONS & PARTICLES</div>
+          <div>INTERACTION: MOVE CURSOR TO WARP FIELD NODE & CLICK TO DISPERSE SPORE ARRAYS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-nav py-4 px-6 flex items-center justify-between text-xs font-bold text-slate-400 z-50">
+    <div class="flex items-center space-x-4">
+      <span class="text-slate-200">INTERACTIVE PRESETS:</span>
+      <div class="flex space-x-2">
+        <button onclick="switchTemplate('green-eats')" class="hover:text-white transition-colors" id="btn-footer-green">01. GREEN EATS</button>
+        <span>/</span>
+        <button onclick="switchTemplate('lego-city')" class="hover:text-white transition-colors" id="btn-footer-lego">02. LEGO CITY</button>
+        <span>/</span>
+        <button onclick="switchTemplate('luxury-resorts')" class="hover:text-white transition-colors" id="btn-footer-resorts">03. NV RESORTS</button>
+        <span>/</span>
+        <button onclick="switchTemplate('mystic-wilds')" class="hover:text-white transition-colors" id="btn-footer-mystic">04. MYSTIC WILDS</button>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center space-x-1">
+      <span class="text-slate-500">POWERED BY CUSTOM PHYSICS CANVAS RENDERING &bull; NO COMMENT ENGINE &bull; 2026</span>
+    </div>
+  </div>
+
+  <script>
+    let activeTemplate = 'green-eats';
+    let isSoundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function toggleSound() {
+      isSoundEnabled = !isSoundEnabled;
+      const onIcon = document.getElementById('sound-icon-on');
+      const offIcon = document.getElementById('sound-icon-off');
+      if (isSoundEnabled) {
+        onIcon.classList.remove('hidden');
+        offIcon.classList.add('hidden');
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } else {
+        onIcon.classList.add('hidden');
+        offIcon.classList.remove('hidden');
+      }
+    }
+
+    function playSynthSound(freq, type, duration, vol) {
+      if (!isSoundEnabled) return;
+      initAudio();
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol || 0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function switchTemplate(id) {
+      if (activeTemplate === id) return;
+      playSynthSound(440, 'triangle', 0.2, 0.05);
+
+      const currentStage = document.getElementById(activeTemplate);
+      const targetStage = document.getElementById(id);
+
+      currentStage.style.transform = 'translateY(-100%)';
+      currentStage.style.opacity = '0';
+      currentStage.style.zIndex = '0';
+
+      targetStage.style.transform = 'translateY(0)';
+      targetStage.style.opacity = '1';
+      targetStage.style.zIndex = '10';
+
+      setTimeout(() => {
+        currentStage.style.transform = 'translateY(100%)';
+      }, 1000);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.className = "nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 text-slate-400 hover:text-slate-200";
+      });
+
+      const activeBtn = document.getElementById('btn-' + id);
+      if (id === 'green-eats') {
+        activeBtn.className = "nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-emerald-500 text-white shadow-lg shadow-emerald-500/20";
+      } else if (id === 'lego-city') {
+        activeBtn.className = "nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-rose-500 text-white shadow-lg shadow-rose-500/20";
+      } else if (id === 'luxury-resorts') {
+        activeBtn.className = "nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20";
+      } else if (id === 'mystic-wilds') {
+        activeBtn.className = "nav-tab px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-400/20";
+      }
+
+      activeTemplate = id;
+    }
+
+    const greenCanvas = document.getElementById('green-canvas');
+    const greenCtx = greenCanvas.getContext('2d');
+    const greenContainer = document.getElementById('green-canvas-container');
+    let organicItems = [];
+    let mouseX = -1000;
+    let mouseY = -1000;
+
+    function resizeGreenCanvas() {
+      greenCanvas.width = greenContainer.clientWidth;
+      greenCanvas.height = greenContainer.clientHeight;
+    }
+    window.addEventListener('resize', resizeGreenCanvas);
+    resizeGreenCanvas();
+
+    class OrganicItem {
+      constructor(x, y, type) {
+        this.x = x || Math.random() * greenCanvas.width;
+        this.y = y || Math.random() * greenCanvas.height;
+        this.vx = (Math.random() - 0.5) * 3;
+        this.vy = (Math.random() - 0.5) * 3;
+        this.baseSize = Math.random() * 25 + 20;
+        this.size = this.baseSize;
+        this.type = type || Math.floor(Math.random() * 4);
+        this.rot = Math.random() * Math.PI * 2;
+        this.vrot = (Math.random() - 0.5) * 0.02;
+        this.hue = Math.random() * 40 + 70;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rot += this.vrot;
+
+        this.vx *= 0.98;
+        this.vy *= 0.98;
+
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180) {
+          const force = (180 - dist) / 180;
+          this.vx -= (dx / dist) * force * 0.6;
+          this.vy -= (dy / dist) * force * 0.6;
+          this.size = this.baseSize * (1 + force * 0.3);
+        } else {
+          this.size = this.size * 0.9 + this.baseSize * 0.1;
+        }
+
+        if (this.x < -100) this.x = greenCanvas.width + 100;
+        if (this.x > greenCanvas.width + 100) this.x = -100;
+        if (this.y < -100) this.y = greenCanvas.height + 100;
+        if (this.y > greenCanvas.height + 100) this.y = -100;
+      }
+
+      draw() {
+        greenCtx.save();
+        greenCtx.translate(this.x, this.y);
+        greenCtx.rotate(this.rot);
+
+        greenCtx.shadowColor = 'rgba(20, 40, 20, 0.1)';
+        greenCtx.shadowBlur = 12;
+        greenCtx.shadowOffsetY = 8;
+
+        if (this.type === 0) {
+          greenCtx.fillStyle = '#65a30d';
+          greenCtx.beginPath();
+          greenCtx.ellipse(0, 0, this.size, this.size * 0.7, 0, 0, Math.PI * 2);
+          greenCtx.fill();
+          greenCtx.fillStyle = '#4d7c0f';
+          greenCtx.beginPath();
+          greenCtx.ellipse(0, 0, this.size * 0.7, this.size * 0.4, 0, 0, Math.PI * 2);
+          greenCtx.fill();
+          greenCtx.fillStyle = '#fef08a';
+          greenCtx.beginPath();
+          greenCtx.arc(0, 0, this.size * 0.25, 0, Math.PI * 2);
+          greenCtx.fill();
+        } else if (this.type === 1) {
+          greenCtx.fillStyle = '#15803d';
+          greenCtx.beginPath();
+          greenCtx.moveTo(0, -this.size);
+          greenCtx.quadraticCurveTo(this.size * 0.8, -this.size * 0.4, 0, this.size);
+          greenCtx.quadraticCurveTo(-this.size * 0.8, -this.size * 0.4, 0, -this.size);
+          greenCtx.fill();
+          greenCtx.strokeStyle = '#14532d';
+          greenCtx.lineWidth = 2;
+          greenCtx.beginPath();
+          greenCtx.moveTo(0, -this.size);
+          greenCtx.lineTo(0, this.size);
+          greenCtx.stroke();
+        } else if (this.type === 2) {
+          greenCtx.fillStyle = '#a3e635';
+          greenCtx.beginPath();
+          greenCtx.arc(0, 0, this.size * 0.8, 0, Math.PI * 2);
+          greenCtx.fill();
+          greenCtx.fillStyle = '#1e3a1e';
+          greenCtx.beginPath();
+          greenCtx.arc(this.size * 0.2, -this.size * 0.1, this.size * 0.15, 0, Math.PI * 2);
+          greenCtx.arc(-this.size * 0.2, -this.size * 0.1, this.size * 0.15, 0, Math.PI * 2);
+          greenCtx.fill();
+        } else {
+          greenCtx.fillStyle = '#f59e0b';
+          greenCtx.beginPath();
+          greenCtx.ellipse(0, 0, this.size * 0.9, this.size * 0.65, Math.PI / 4, 0, Math.PI * 2);
+          greenCtx.fill();
+          greenCtx.fillStyle = '#fbbf24';
+          greenCtx.beginPath();
+          greenCtx.ellipse(0, 0, this.size * 0.75, this.size * 0.5, Math.PI / 4, 0, Math.PI * 2);
+          greenCtx.fill();
+        }
+
+        greenCtx.restore();
+      }
+    }
+
+    for (let i = 0; i < 18; i++) {
+      organicItems.push(new OrganicItem());
+    }
+
+    function spawnOrganicItem() {
+      organicItems.push(new OrganicItem(Math.random() * greenCanvas.width, Math.random() * greenCanvas.height));
+      playSynthSound(587.33, 'sine', 0.3, 0.06);
+    }
+
+    function clearOrganicItems() {
+      organicItems = [];
+      playSynthSound(220, 'sine', 0.4, 0.08);
+    }
+
+    greenContainer.addEventListener('mousemove', (e) => {
+      const rect = greenCanvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+    });
+
+    greenContainer.addEventListener('mouseleave', () => {
+      mouseX = -1000;
+      mouseY = -1000;
+    });
+
+    greenContainer.addEventListener('click', (e) => {
+      const rect = greenCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      organicItems.push(new OrganicItem(x, y));
+      playSynthSound(659.25, 'sine', 0.25, 0.07);
+    });
+
+    const legoCanvas = document.getElementById('lego-canvas');
+    const legoCtx = legoCanvas.getContext('2d');
+    const legoContainer = document.getElementById('lego-canvas-container');
+    let legoBricks = [];
+    let currentLegoColor = '#f43f5e';
+
+    function resizeLegoCanvas() {
+      legoCanvas.width = legoContainer.clientWidth;
+      legoCanvas.height = legoContainer.clientHeight;
+      drawLegoScene();
+    }
+    window.addEventListener('resize', resizeLegoCanvas);
+    setTimeout(resizeLegoCanvas, 100);
+
+    function setLegoColor(color) {
+      currentLegoColor = color;
+      document.querySelectorAll('.lego-color-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-rose-500/20', 'ring-blue-500/20', 'ring-yellow-500/20', 'ring-emerald-500/20', 'ring-violet-500/20');
+        if (btn.getAttribute('data-color') === color) {
+          const colorName = color === '#f43f5e' ? 'rose' : color === '#3b82f6' ? 'blue' : color === '#eab308' ? 'yellow' : color === '#10b981' ? 'emerald' : 'violet';
+          btn.classList.add('ring-4', `ring-${colorName}-500/20`);
+        }
+      });
+      playSynthSound(880, 'sine', 0.05, 0.05);
+    }
+
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+      } : { r: 0, g: 0, b: 0 };
+    }
+
+    function drawLegoScene() {
+      legoCtx.clearRect(0, 0, legoCanvas.width, legoCanvas.height);
+      
+      legoCtx.strokeStyle = 'rgba(0, 0, 0, 0.03)';
+      legoCtx.lineWidth = 1;
+      const step = 40;
+      for (let x = 0; x < legoCanvas.width; x += step) {
+        legoCtx.beginPath();
+        legoCtx.moveTo(x, 0);
+        legoCtx.lineTo(x, legoCanvas.height);
+        legoCtx.stroke();
+      }
+      for (let y = 0; y < legoCanvas.height; y += step) {
+        legoCtx.beginPath();
+        legoCtx.moveTo(0, y);
+        legoCtx.lineTo(legoCanvas.width, y);
+        legoCtx.stroke();
+      }
+
+      legoBricks.forEach(brick => {
+        const rgb = hexToRgb(brick.color);
+        const topColor = `rgb(${Math.min(255, rgb.r + 30)}, ${Math.min(255, rgb.g + 30)}, ${Math.min(255, rgb.b + 30)})`;
+        const rightColor = `rgb(${Math.max(0, rgb.r - 20)}, ${Math.max(0, rgb.g - 20)}, ${Math.max(0, rgb.b - 20)})`;
+        const leftColor = brick.color;
+
+        const w = 50;
+        const h = 30;
+
+        legoCtx.fillStyle = rightColor;
+        legoCtx.beginPath();
+        legoCtx.moveTo(brick.x, brick.y);
+        legoCtx.lineTo(brick.x + w / 2, brick.y + h / 2);
+        legoCtx.lineTo(brick.x + w / 2, brick.y + h / 2 + brick.height);
+        legoCtx.lineTo(brick.x, brick.y + brick.height);
+        legoCtx.closePath();
+        legoCtx.fill();
+
+        legoCtx.fillStyle = leftColor;
+        legoCtx.beginPath();
+        legoCtx.moveTo(brick.x, brick.y);
+        legoCtx.lineTo(brick.x - w / 2, brick.y + h / 2);
+        legoCtx.lineTo(brick.x - w / 2, brick.y + h / 2 + brick.height);
+        legoCtx.lineTo(brick.x, brick.y + brick.height);
+        legoCtx.closePath();
+        legoCtx.fill();
+
+        legoCtx.fillStyle = topColor;
+        legoCtx.beginPath();
+        legoCtx.moveTo(brick.x, brick.y);
+        legoCtx.lineTo(brick.x + w / 2, brick.y + h / 2);
+        legoCtx.lineTo(brick.x, brick.y + h);
+        legoCtx.lineTo(brick.x - w / 2, brick.y + h / 2);
+        legoCtx.closePath();
+        legoCtx.fill();
+
+        legoCtx.fillStyle = topColor;
+        legoCtx.beginPath();
+        legoCtx.ellipse(brick.x, brick.y + h/2, 6, 4, 0, 0, Math.PI * 2);
+        legoCtx.fill();
+        legoCtx.strokeStyle = rightColor;
+        legoCtx.lineWidth = 1;
+        legoCtx.stroke();
+      });
+    }
+
+    legoCanvas.addEventListener('click', (e) => {
+      const rect = legoCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      legoBricks.push({
+        x: x,
+        y: y - 20,
+        height: 35,
+        color: currentLegoColor
+      });
+
+      playSynthSound(220 + Math.random() * 400, 'square', 0.15, 0.08);
+      drawLegoScene();
+    });
+
+    function clearLegoGrid() {
+      legoBricks = [];
+      drawLegoScene();
+      playSynthSound(150, 'sawtooth', 0.3, 0.05);
+    }
+
+    const waveCanvas = document.getElementById('resort-wave-canvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    let wavePoints = [];
+    let waveWidth = window.innerWidth;
+    let waveHeight = window.innerHeight;
+
+    function resizeWaveCanvas() {
+      waveWidth = window.innerWidth;
+      waveHeight = window.innerHeight;
+      waveCanvas.width = waveWidth;
+      waveCanvas.height = waveHeight;
+      initWavePoints();
+    }
+    window.addEventListener('resize', resizeWaveCanvas);
+
+    function initWavePoints() {
+      wavePoints = [];
+      const count = 40;
+      for (let i = 0; i <= count; i++) {
+        wavePoints.push({
+          x: (waveWidth / count) * i,
+          y: waveHeight * 0.7,
+          targetY: waveHeight * 0.7,
+          vy: 0
+        });
+      }
+    }
+    resizeWaveCanvas();
+
+    function triggerWavePulse() {
+      const randomIndex = Math.floor(Math.random() * wavePoints.length);
+      if (wavePoints[randomIndex]) {
+        wavePoints[randomIndex].vy = -120;
+        playSynthSound(80 + Math.random() * 40, 'sine', 2.0, 0.2);
+      }
+    }
+
+    waveCanvas.addEventListener('mousemove', (e) => {
+      const rect = waveCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      wavePoints.forEach(p => {
+        const dx = mx - p.x;
+        if (Math.abs(dx) < 120 && Math.abs(my - p.y) < 150) {
+          p.vy += (my - p.y) * 0.08;
+        }
+      });
+    });
+
+    const forestCanvas = document.getElementById('forest-particle-canvas');
+    const forestCtx = forestCanvas.getContext('2d');
+    let forestParticles = [];
+    let isWindActive = false;
+    let forestMouseX = -1000;
+    let forestMouseY = -1000;
+
+    function resizeForestCanvas() {
+      forestCanvas.width = window.innerWidth;
+      forestCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeForestCanvas);
+    resizeForestCanvas();
+
+    class ForestParticle {
+      constructor(x, y) {
+        this.x = x || Math.random() * forestCanvas.width;
+        this.y = y || Math.random() * forestCanvas.height;
+        this.vx = (Math.random() - 0.5) * 1.5;
+        this.vy = (Math.random() - 0.5) * 1.5 - 0.5;
+        this.size = Math.random() * 3 + 1.5;
+        this.alpha = Math.random() * 0.5 + 0.3;
+        this.color = `rgba(52, 211, 153, ${this.alpha})`;
+      }
+
+      update() {
+        if (isWindActive) {
+          this.vx += 0.15;
+        }
+        this.x += this.vx;
+        this.y += this.vy;
+
+        this.vx *= 0.98;
+        this.vy *= 0.98;
+
+        const dx = forestMouseX - this.x;
+        const dy = forestMouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          const force = (150 - dist) / 150;
+          this.vx += (dx / dist) * force * 1.2;
+          this.vy += (dy / dist) * force * 1.2;
+        }
+
+        if (this.y < -10) this.y = forestCanvas.height + 10;
+        if (this.x < -10) this.x = forestCanvas.width + 10;
+        if (this.x > forestCanvas.width + 10) this.x = -10;
+      }
+
+      draw() {
+        forestCtx.save();
+        forestCtx.beginPath();
+        forestCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        forestCtx.fillStyle = this.color;
+        forestCtx.shadowColor = '#10b981';
+        forestCtx.shadowBlur = 8;
+        forestCtx.fill();
+        forestCtx.restore();
+      }
+    }
+
+    for (let i = 0; i < 70; i++) {
+      forestParticles.push(new ForestParticle());
+    }
+
+    function sparkForestParticles() {
+      for (let i = 0; i < 20; i++) {
+        forestParticles.push(new ForestParticle(Math.random() * forestCanvas.width, forestCanvas.height + 10));
+      }
+      playSynthSound(330, 'triangle', 0.8, 0.05);
+    }
+
+    function toggleForestWind() {
+      isWindActive = !isWindActive;
+      const btn = document.getElementById('wind-toggle');
+      if (isWindActive) {
+        btn.classList.add('bg-emerald-950/80', 'border-emerald-400');
+        playSynthSound(180, 'sine', 1.5, 0.1);
+      } else {
+        btn.classList.remove('bg-emerald-950/80', 'border-emerald-400');
+        playSynthSound(120, 'sine', 0.5, 0.05);
+      }
+    }
+
+    document.getElementById('mystic-wilds').addEventListener('mousemove', (e) => {
+      const rect = forestCanvas.getBoundingClientRect();
+      forestMouseX = e.clientX - rect.left;
+      forestMouseY = e.clientY - rect.top;
+    });
+
+    document.getElementById('mystic-wilds').addEventListener('mouseleave', () => {
+      forestMouseX = -1000;
+      forestMouseY = -1000;
+    });
+
+    document.getElementById('mystic-wilds').addEventListener('click', (e) => {
+      const rect = forestCanvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      for (let i = 0; i < 15; i++) {
+        const p = new ForestParticle(cx, cy);
+        p.vx = (Math.random() - 0.5) * 8;
+        p.vy = (Math.random() - 0.5) * 8;
+        forestParticles.push(p);
+      }
+      playSynthSound(440, 'triangle', 0.4, 0.08);
+    });
+
+    function loop() {
+      if (activeTemplate === 'green-eats') {
+        greenCtx.clearRect(0, 0, greenCanvas.width, greenCanvas.height);
+        organicItems.forEach(item => {
+          item.update();
+          item.draw();
+        });
+      } else if (activeTemplate === 'luxury-resorts') {
+        waveCtx.clearRect(0, 0, waveWidth, waveHeight);
+        
+        for (let i = 0; i < wavePoints.length; i++) {
+          const p = wavePoints[i];
+          const diff = p.targetY - p.y;
+          p.vy += diff * 0.04;
+          p.vy *= 0.94;
+          p.y += p.vy;
+
+          if (i > 0) {
+            const prev = wavePoints[i - 1];
+            const spread = (prev.y - p.y) * 0.09;
+            prev.vy -= spread;
+            p.vy += spread;
+          }
+          if (i < wavePoints.length - 1) {
+            const next = wavePoints[i + 1];
+            const spread = (next.y - p.y) * 0.09;
+            next.vy -= spread;
+            p.vy += spread;
+          }
+        }
+
+        waveCtx.fillStyle = 'rgba(14, 116, 144, 0.45)';
+        waveCtx.beginPath();
+        waveCtx.moveTo(0, waveHeight);
+        waveCtx.lineTo(0, wavePoints[0].y);
+        for (let i = 1; i < wavePoints.length; i++) {
+          waveCtx.lineTo(wavePoints[i].x, wavePoints[i].y);
+        }
+        waveCtx.lineTo(waveWidth, waveHeight);
+        waveCtx.closePath();
+        waveCtx.fill();
+
+        waveCtx.fillStyle = 'rgba(6, 182, 212, 0.25)';
+        waveCtx.beginPath();
+        waveCtx.moveTo(0, waveHeight);
+        waveCtx.lineTo(0, wavePoints[0].y + 25);
+        for (let i = 1; i < wavePoints.length; i++) {
+          waveCtx.lineTo(wavePoints[i].x, wavePoints[i].y + 25);
+        }
+        waveCtx.lineTo(waveWidth, waveHeight);
+        waveCtx.closePath();
+        waveCtx.fill();
+      } else if (activeTemplate === 'mystic-wilds') {
+        forestCtx.clearRect(0, 0, forestCanvas.width, forestCanvas.height);
+        
+        forestCtx.strokeStyle = 'rgba(52, 211, 153, 0.06)';
+        forestCtx.lineWidth = 1;
+        for (let i = 0; i < forestParticles.length; i++) {
+          for (let j = i + 1; j < forestParticles.length; j++) {
+            const dx = forestParticles[i].x - forestParticles[j].x;
+            const dy = forestParticles[i].y - forestParticles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              forestCtx.beginPath();
+              forestCtx.moveTo(forestParticles[i].x, forestParticles[i].y);
+              forestCtx.lineTo(forestParticles[j].x, forestParticles[j].y);
+              forestCtx.stroke();
+            }
+          }
+        }
+
+        forestParticles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
